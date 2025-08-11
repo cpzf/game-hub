@@ -1,5 +1,6 @@
 import useData from "./useData";
 import { Genre } from "../hooks/useGenres";
+import { GameQuery } from "../App";
 export interface Platform {
   id: number;
   name: string;
@@ -14,15 +15,17 @@ export interface Game {
   metacritic: number;
 }
 
-const useGames = (
-  selectedGenre: Genre | null,
-  selectedPlatform: Platform | null
-) => {
-  console.log("selectedPlatform id:", selectedPlatform?.id);
+const useGames = (gameQuery: GameQuery) => {
+  console.log("selectedPlatform id:", gameQuery.platform?.id);
   return useData<Game>(
     "/games",
-    { params: { genres: selectedGenre?.id, platforms: selectedPlatform?.id } },
-    [selectedGenre?.id, selectedPlatform?.id]
+    {
+      params: {
+        genres: gameQuery.genre?.id,
+        platforms: gameQuery.platform?.id,
+      },
+    },
+    [gameQuery.genre?.id, gameQuery.platform?.id]
   );
 };
 
