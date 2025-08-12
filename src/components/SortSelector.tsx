@@ -8,7 +8,7 @@ interface Props {
 const SortSelector = ({ onSelectSortOrder, sortOrder }: Props) => {
   const sortOrders = [
     { value: "", label: "Relevance" },
-    { value: "-add", label: "Data added" },
+    { value: "-added", label: "Data added" },
     { value: "name", label: "Name" },
     { value: "-released", label: "Release date" },
     { value: "-metacritic", label: "Popularity" },
@@ -20,7 +20,7 @@ const SortSelector = ({ onSelectSortOrder, sortOrder }: Props) => {
   return (
     <Menu>
       <MenuButton as={Button} rightIcon={<BsChevronDown />}>
-        Oeder by:{currentSortOrder ? currentSortOrder.label : "Relevance"}
+        Orn'pder by:{currentSortOrder ? currentSortOrder.label : "Relevance"}
       </MenuButton>
       <MenuList>
         {sortOrders.map((order) => (
