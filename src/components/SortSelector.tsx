@@ -20,7 +20,7 @@ const SortSelector = ({ onSelectSortOrder, sortOrder }: Props) => {
   return (
     <Menu>
       <MenuButton as={Button} rightIcon={<BsChevronDown />}>
-        Orn'pder by:{currentSortOrder ? currentSortOrder.label : "Relevance"}
+        Order by:{currentSortOrder ? currentSortOrder.label : "Relevance"}
       </MenuButton>
       <MenuList>
         {sortOrders.map((order) => (
